@@ -22,12 +22,13 @@ def main():
     ]
 
     save_dir = 'outputs/openai'  # Define save directory for HippoRAG objects (each LLM/Embedding model combination will create a new subdirectory)
-    llm_model_name = 'gpt-4o-mini'  # Any OpenAI model name
-    embedding_model_name = 'text-embedding-3-small'  # Embedding model name (NV-Embed, GritLM or Contriever for now)
+    llm_model_name = 'Qwen/Qwen2.5-14B-Instruct'  # Any OpenAI model name
+    embedding_model_name = 'BAAI/bge-large-en-v1.5'  # Embedding model name (NV-Embed, GritLM or Contriever for now)
 
     # Startup a HippoRAG instance
     hipporag = HippoRAG(save_dir=save_dir,
                         llm_model_name=llm_model_name,
+                        llm_base_url='https://api.siliconflow.cn/v1',
                         embedding_model_name=embedding_model_name)
 
     # Run indexing
